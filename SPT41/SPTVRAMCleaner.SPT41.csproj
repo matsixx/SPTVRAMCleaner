@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- SPT 4.1 -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <DefineConstants>$(DefineConstants);SPT41</DefineConstants>
+    <OutputPath>..\bin\$(Configuration)\SPT41\</OutputPath>
+    <GameFolder>F:\SPT4.1</GameFolder>
+  </PropertyGroup>
+
+  <!-- References resolve from libs/ (SPT 4.1's Managed + BepInEx). -->
+  <ItemGroup>
+    <Reference Include="..\libs\0Harmony.dll" Private="false" />
+    <Reference Include="..\libs\BepInEx.dll" Private="false" />
+    <Reference Include="..\libs\spt-reflection.dll" Private="false" />
+    <Reference Include="..\libs\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="..\libs\Comfort.dll" Private="false" />
+    <Reference Include="..\libs\Comfort.Unity.dll" Private="false" />
+    <Reference Include="..\libs\Sirenix.Serialization.dll" Private="false" />
+    <Reference Include="..\libs\UnityEngine.dll" Private="false" />
+    <Reference Include="..\libs\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="..\libs\UnityEngine.UI.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployMod)' == 'true' And Exists('$(GameFolder)\BepInEx\plugins\SPTVRAMCleaner.dll')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameFolder)\BepInEx\plugins" />
+    <Message Importance="high" Text="==&gt; SPTVRAMCleaner.dll deployed to $(GameFolder)\BepInEx\plugins" />
+  </Target>
+
+</Project>

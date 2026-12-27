@@ -1,0 +1,42 @@
+<Project>
+
+  <!-- For both projects, SPT41 and SPT50. The version numbers stand only here: SPT 5.0 has its own major version. -->
+  <PropertyGroup>
+    <ModVersion>2.0.0</ModVersion>
+    <ModVersion Condition="$(MSBuildProjectDirectory.EndsWith('SPT41'))">1.1.0</ModVersion>
+    <AssemblyName>SPTVRAMCleaner</AssemblyName>
+    <RootNamespace>SPTVRAMCleaner</RootNamespace>
+    <AssemblyVersion>$(ModVersion)</AssemblyVersion>
+    <FileVersion>$(ModVersion)</FileVersion>
+    <Version>$(ModVersion)</Version>
+    <Authors>matsix</Authors>
+    <Copyright>Copyright (C) 2024-2026 matsix. Licensed under the GNU GPL v3.</Copyright>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- true copies the DLL into the game after the build -->
+    <DeployMod>false</DeployMod>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\**\*.cs" LinkBase="Shared" />
+  </ItemGroup>
+
+  <!-- ModVersion.Text for the plugin attribute -->
+  <Target Name="WriteModVersion" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup>
+      <ModVersionFile>$(IntermediateOutputPath)ModVersion.cs</ModVersionFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ModVersionFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="namespace $(RootNamespace) { internal static class ModVersion { public const string Text = &quot;$(ModVersion)&quot;%3B } }" />
+    <ItemGroup>
+      <Compile Include="$(ModVersionFile)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

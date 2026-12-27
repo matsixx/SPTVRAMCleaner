@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.34928.147
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SPTVRAMCleaner", "SPTVRAMCleaner.csproj", "{9076ADE2-F4EE-4B5D-B9A6-29A054CF0A7E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SPTVRAMCleaner.SPT41", "SPT41\SPTVRAMCleaner.SPT41.csproj", "{FA4F5C0C-A7B0-454E-BF05-E80C7EC463DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SPTVRAMCleaner.SPT50", "SPT50\SPTVRAMCleaner.SPT50.csproj", "{45B7D062-2A85-4A10-9A40-72B15C01DEF1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,15 +13,19 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{9076ADE2-F4EE-4B5D-B9A6-29A054CF0A7E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9076ADE2-F4EE-4B5D-B9A6-29A054CF0A7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9076ADE2-F4EE-4B5D-B9A6-29A054CF0A7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9076ADE2-F4EE-4B5D-B9A6-29A054CF0A7E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA4F5C0C-A7B0-454E-BF05-E80C7EC463DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA4F5C0C-A7B0-454E-BF05-E80C7EC463DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA4F5C0C-A7B0-454E-BF05-E80C7EC463DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA4F5C0C-A7B0-454E-BF05-E80C7EC463DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45B7D062-2A85-4A10-9A40-72B15C01DEF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45B7D062-2A85-4A10-9A40-72B15C01DEF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45B7D062-2A85-4A10-9A40-72B15C01DEF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45B7D062-2A85-4A10-9A40-72B15C01DEF1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {09F9952E-ECA7-4B79-A94D-0FBCDA1BC1B4}
+		SolutionGuid = {B8D8E0F9-AF50-4305-9218-E0C4B8C6103A}
 	EndGlobalSection
 EndGlobal
